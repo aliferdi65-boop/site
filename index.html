@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Etibolca Döner | Silivri</title>
+  <meta name="description" content="Etibolca Döner - Silivri. Yaprak döner, dürüm ve porsiyon. Paket servis / gel-al." />
+
+  <style>
+    :root{
+      --bg0:#070a11;
+      --bg1:#0b1020;
+      --surface: rgba(255,255,255,.06);
+      --surface2: rgba(255,255,255,.04);
+      --line: rgba(255,255,255,.12);
+
+      --text:#eef2ff;
+      --muted:#a7b3d1;
+
+      --gold:#f5b301;
+      --gold2:#ffcf4a;
+      --ink:#140e06;
+
+      --green:#22c55e;
+      --blue:#4f8cff;
+
+      --radius-xl:28px;
+      --radius-lg:22px;
+
+      --shadow2: 0 14px 40px rgba(0,0,0,.40);
+    }
+
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;padding:0;
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background:
+        radial-gradient(900px 700px at 15% -10%, rgba(245,179,1,.16), transparent 60%),
+        radial-gradient(900px 600px at 90% 10%, rgba(79,140,255,.14), transparent 58%),
+        radial-gradient(800px 520px at 70% 110%, rgba(34,197,94,.10), transparent 58%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1160px;margin:0 auto;padding:22px}
+
+    .topbar{
+      position:sticky;top:0;z-index:40;
+      backdrop-filter: blur(12px);
+      background: rgba(7,10,17,.62);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav{
+      max-width:1160px;margin:0 auto;padding:12px 22px;
+      display:flex;align-items:center;justify-content:space-between;gap:14px;
+    }
+    .brand{display:flex;align-items:center;gap:12px;min-width:260px}
+    .logo{
+      width:46px;height:46px;border-radius:18px;
+      display:grid;place-items:center;
+      background: linear-gradient(135deg, rgba(245,179,1,.95), rgba(255,207,74,.72));
+      border:1px solid rgba(255,255,255,.16);
+      color:var(--ink);
+      font-weight:950;letter-spacing:.6px;
+      box-shadow: 0 16px 38px rgba(0,0,0,.45);
+      user-select:none;
+    }
+    .brand strong{display:block;font-size:14px;line-height:1.1}
+    .brand span{display:block;margin-top:3px;color:var(--muted);font-size:12px;font-weight:700}
+
+    .links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    .links a{
+      font-size:13px;color:rgba(167,179,209,.92);
+      padding:8px 10px;border-radius:999px;
+      border:1px solid transparent;
+      transition:.2s ease;
+    }
+    .links a:hover{
+      color:var(--text);
+      border-color: rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+    }
+
+    .actions{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:10px 12px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.05);
+      font-size:13px;font-weight:850;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+      white-space:nowrap;
+      cursor:pointer;
+    }
+    .btn:hover{background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.25)}
+    .btn:active{transform:scale(.98)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(245,179,1,.95), rgba(255,207,74,.70));
+      border-color: rgba(245,179,1,.45);
+      color: var(--ink);
+    }
+    .btn.whatsapp{
+      background: linear-gradient(135deg, rgba(34,197,94,.95), rgba(34,197,94,.55));
+      border-color: rgba(34,197,94,.45);
+      color:#061a10;
+    }
+
+    .blob{
+      position:absolute;filter: blur(60px);opacity:.35;pointer-events:none;
+      transform: translateZ(0);
+    }
+    .b1{width:360px;height:360px;left:-80px;top:140px;background:rgba(245,179,1,.55)}
+    .b2{width:380px;height:380px;right:-120px;top:260px;background:rgba(79,140,255,.50)}
+    .b3{width:360px;height:360px;left:40%;bottom:-140px;background:rgba(34,197,94,.45)}
+
+    .card{
+      border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+      position:relative;
+    }
+    .cardSoft{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 14px 40px rgba(0,0,0,.35);
+      overflow:hidden;
+    }
+
+    .hero{position:relative;padding:22px 0 14px}
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.12fr .88fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    .heroLeft{padding:24px}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: rgba(238,242,255,.92);
+      font-size:12px;font-weight:900;
+      letter-spacing:.2px;
+    }
+    .badgeDot{
+      width:10px;height:10px;border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(245,179,1,.9));
+      box-shadow: 0 0 0 6px rgba(245,179,1,.12);
+    }
+    .heroTitle{
+      margin:14px 0 0;
+      font-size:38px;
+      line-height:1.05;
+      letter-spacing:-.8px;
+    }
+    .heroText{
+      margin:10px 0 0;
+      color: rgba(167,179,209,.92);
+      font-size:15px;line-height:1.75;
+      max-width:66ch;
+    }
+    .heroActions{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+
+    .metaRow{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap:10px;
+    }
+    .meta{
+      border-radius: var(--radius-lg);
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(7,10,17,.35);
+      padding:12px;
+    }
+    .meta b{display:block;font-size:13px;letter-spacing:.2px}
+    .meta span{display:block;margin-top:4px;color:rgba(167,179,209,.90);font-size:12px;line-height:1.45}
+
+    .heroRight{
+      display:grid;
+      grid-template-rows: 1fr auto;
+      min-height: 460px;
+    }
+    .heroMedia{
+      position:relative;
+      background:
+        linear-gradient(180deg, rgba(7,10,17,.10), rgba(7,10,17,.88)),
+        url("assets/hero.jpg");
+      background-size: cover;
+      background-position: center;
+    }
+    .heroMedia::before{
+      content:"";
+      position:absolute;inset:0;
+      background: radial-gradient(900px 380px at 10% 10%, rgba(245,179,1,.18), transparent 55%),
+                  radial-gradient(900px 380px at 90% 20%, rgba(79,140,255,.14), transparent 55%);
+      opacity:.85;
+      pointer-events:none;
+    }
+    .heroTag{
+      position:absolute;left:16px;bottom:16px;
+      padding:12px 14px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(7,10,17,.45);
+      display:flex;gap:10px;align-items:center;
+    }
+    .heroTag strong{font-size:13px}
+    .heroTag span{display:block;color:rgba(167,179,209,.9);font-size:12px;margin-top:1px}
+    .chip{
+      width:38px;height:38px;border-radius:14px;
+      display:grid;place-items:center;
+      background: linear-gradient(135deg, rgba(245,179,1,.92), rgba(255,207,74,.62));
+      color:var(--ink);
+      font-weight:950;
+    }
+
+    .strip{
+      border-top:1px solid rgba(255,255,255,.12);
+      padding:14px 16px;
+      display:flex;gap:10px;flex-wrap:wrap;
+      align-items:center;justify-content:space-between;
+      background: rgba(7,10,17,.35);
+    }
+    .addr{color:rgba(167,179,209,.90);font-size:13px;line-height:1.45}
+
+    section{padding:18px 0}
+    .sectionTitle{
+      display:flex;align-items:end;justify-content:space-between;gap:12px;
+      margin-bottom:12px;
+    }
+    .sectionTitle h2{margin:0;font-size:18px;letter-spacing:.2px}
+    .sectionTitle p{margin:0;color:rgba(167,179,209,.90);font-size:13px}
+
+    .grid{display:grid;gap:12px;grid-template-columns: repeat(12, minmax(0,1fr));}
+    .col6{grid-column:span 6}
+    .col4{grid-column:span 4}
+    .pad{padding:16px}
+
+    .feature{
+      padding:16px;
+      border-radius: var(--radius-xl);
+      border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      position:relative;
+      overflow:hidden;
+    }
+    .feature::before{
+      content:"";
+      position:absolute;inset:-60px -60px auto auto;
+      width:160px;height:160px;border-radius:999px;
+      background: rgba(245,179,1,.18);
+      transform: rotate(12deg);
+    }
+    .feature.blue::before{background: rgba(79,140,255,.18)}
+    .feature.green::before{background: rgba(34,197,94,.16)}
+    .feature h3{margin:10px 0 6px;font-size:14px}
+    .feature p{margin:0;color:rgba(167,179,209,.92);font-size:13px;line-height:1.65}
+    .iconBox{
+      width:44px;height:44px;border-radius:18px;
+      display:grid;place-items:center;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      font-weight:950;
+    }
+    .iconGold{color:var(--gold2)}
+    .iconBlue{color:rgba(79,140,255,.95)}
+    .iconGreen{color:rgba(34,197,94,.95)}
+
+    .product{
+      border-radius: var(--radius-xl);
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      overflow:hidden;
+      box-shadow: 0 16px 48px rgba(0,0,0,.35);
+    }
+    .product .img{
+      height:190px;
+      background-size:cover;
+      background-position:center;
+      position:relative;
+    }
+    .product .img::after{
+      content:"";
+      position:absolute;inset:0;
+      background: linear-gradient(180deg, rgba(0,0,0,.00), rgba(0,0,0,.55));
+    }
+    .product .body{padding:14px}
+    .product h3{margin:0;font-size:14px}
+    .product p{margin:6px 0 0;color:rgba(167,179,209,.92);font-size:13px;line-height:1.65}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:7px 10px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: rgba(238,242,255,.92);
+      font-size:12px;font-weight:850;
+      margin-top:10px;
+      width:fit-content;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(12, minmax(0,1fr));
+      gap:12px;
+    }
+    .imgCard{
+      grid-column: span 4;
+      height: 240px;
+      border-radius: var(--radius-xl);
+      border:1px solid rgba(255,255,255,.12);
+      overflow:hidden;
+      position:relative;
+      cursor:pointer;
+      background: rgba(255,255,255,.05);
+      box-shadow: 0 16px 48px rgba(0,0,0,.35);
+    }
+    .imgCard .ph{
+      position:absolute;inset:0;
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.03);
+      transition: transform .25s ease;
+      filter: saturate(1.05) contrast(1.05);
+    }
+    .imgCard:hover .ph{transform:scale(1.08)}
+    .imgCard::after{
+      content:"";
+      position:absolute;inset:0;
+      background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.45));
+      pointer-events:none;
+    }
+
+    .faqItem{
+      border-radius: var(--radius-xl);
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      overflow:hidden;
+    }
+    .faqBtn{
+      width:100%;
+      text-align:left;
+      padding:14px 16px;
+      border:0;
+      color:var(--text);
+      background: transparent;
+      display:flex;justify-content:space-between;align-items:center;
+      font-weight:900;
+      cursor:pointer;
+    }
+    .faqBtn span{color:rgba(167,179,209,.92);font-weight:800;font-size:13px}
+    .faqBody{
+      display:none;
+      padding:0 16px 14px 16px;
+      color:rgba(167,179,209,.92);
+      font-size:13px;
+      line-height:1.7;
+    }
+    .faqItem.open .faqBody{display:block}
+
+    .map iframe{width:100%;height:360px;border:0;display:block;border-radius: var(--radius-xl)}
+    .mapWrap{padding:12px;border-radius: var(--radius-xl);background: rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+
+    footer{padding:24px 0 38px}
+    .foot{
+      border-top:1px solid rgba(255,255,255,.12);
+      padding-top:16px;
+      display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      color:rgba(167,179,209,.92);
+      font-size:12px;
+    }
+
+    .lb{
+      position:fixed;inset:0;display:none;place-items:center;
+      background: rgba(0,0,0,.78);
+      padding:18px;
+      z-index:80;
+    }
+    .lb.open{display:grid}
+    .lb img{
+      max-width:min(1160px, 96vw);
+      max-height:86vh;
+      border-radius: var(--radius-xl);
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow: 0 30px 90px rgba(0,0,0,.65);
+      background: rgba(255,255,255,.02);
+    }
+
+    .floatWA{
+      position:fixed;right:18px;bottom:18px;z-index:90;
+      border-radius:999px;
+      padding:12px 14px;
+      background: linear-gradient(135deg, rgba(34,197,94,.95), rgba(34,197,94,.55));
+      border:1px solid rgba(34,197,94,.50);
+      color:#061a10;
+      font-weight:950;
+      box-shadow: 0 18px 60px rgba(0,0,0,.55);
+      display:flex;align-items:center;gap:10px;
+    }
+    .waDot{
+      width:10px;height:10px;border-radius:999px;background:rgba(6,26,16,.7);
+      box-shadow: 0 0 0 6px rgba(34,197,94,.18);
+    }
+
+    @media (max-width: 920px){
+      .links{display:none}
+      .heroGrid{grid-template-columns:1fr}
+      .metaRow{grid-template-columns:1fr}
+      .imgCard{grid-column:span 6;height:220px}
+      .col6{grid-column:span 12}
+      .col4{grid-column:span 12}
+    }
+    @media (max-width: 520px){
+      .container{padding:16px}
+      .nav{padding:12px 16px}
+      .heroTitle{font-size:32px}
+      .imgCard{grid-column:span 12;height:230px}
+      .floatWA{right:14px;bottom:14px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">EB</div>
+        <div>
+          <strong>Etibolca Döner</strong>
+          <span>Silivri • Yaprak Döner</span>
+        </div>
+      </div>
+
+      <nav class="links" aria-label="Menü">
+        <a href="#anasayfa">Ana Sayfa</a>
+        <a href="#hakkimizda">Hakkımızda</a>
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#urunler">Ürünler</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#sss">SSS</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+
+      <div class="actions">
+        <a class="btn" href="tel:+905016605934">Ara</a>
+        <a class="btn whatsapp" href="https://wa.me/905016605934" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn primary" href="#iletisim">Konum</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="container" id="anasayfa" style="position:relative">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+
+    <section class="hero">
+      <div class="heroGrid">
+        <div class="card heroLeft">
+          <div class="badge"><span class="badgeDot"></span> Silivri’de yaprak döner</div>
+          <h1 class="heroTitle">Daha renkli, daha güçlü; lezzeti standartlaştıran modern döner deneyimi.</h1>
+          <p class="heroText">
+            Etibolca Döner; günlük hazırlık, hızlı servis ve net iletişim yaklaşımıyla Silivri’de güven veren bir lezzet noktası.
+            Paket servis veya gel-al için telefon/WhatsApp üzerinden kolayca sipariş verebilirsiniz.
+          </p>
+
+          <div class="heroActions">
+            <a class="btn primary" href="tel:+905016605934">Hemen Ara</a>
+            <a class="btn whatsapp" href="https://wa.me/905016605934" target="_blank" rel="noopener">WhatsApp Sipariş</a>
+            <a class="btn" href="#galeri">Fotoğraflar</a>
+          </div>
+
+          <div class="metaRow">
+            <div class="meta">
+              <b>Adres</b>
+              <span>Piri Mehmet Paşa Mah., İnönü Cad. No:19/A, Silivri / İstanbul</span>
+            </div>
+            <div class="meta">
+              <b>Telefon</b>
+              <span>0501 660 59 34 • 0501 680 59 34</span>
+            </div>
+            <div class="meta">
+              <b>Çalışma Saatleri</b>
+              <span>İstersen net saatleri ekleyelim (ör. 11:00 – 23:00)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card heroRight">
+          <div class="heroMedia" aria-label="Döner görseli">
+            <div class="heroTag">
+              <div class="chip">★</div>
+              <div>
+                <strong>Günlük hazırlık</strong>
+                <span>standart kalite yaklaşımı</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="strip">
+            <div class="addr">
+              <b style="color:var(--text)">Etibolca Döner • Silivri</b><br/>
+              İnönü Cd. No:19/A • Piri Mehmet Paşa Mah.
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn" href="tel:+905016605934">0501 660 59 34</a>
+              <a class="btn" href="tel:+905016805934">0501 680 59 34</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hakkimizda">
+      <div class="sectionTitle">
+        <div>
+          <h2>Hakkımızda</h2>
+          <p>Geleneksel lezzet, modern servis yaklaşımı.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="cardSoft pad col6">
+          <p style="margin:0;color:rgba(167,179,209,.92);line-height:1.85;font-size:14px">
+            Etibolca Döner olarak odağımız; doğru pişirme, düzenli hazırlık ve temiz servis standardını korumaktır.
+            Yaprak döner lezzetini, hızlı servis ve güvenilir iletişimle birleştiriyoruz.
+          </p>
+          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn primary" href="#iletisim">İletişime Geç</a>
+            <a class="btn" href="#urunler">Ürünler</a>
+          </div>
+        </div>
+
+        <div class="product col6">
+          <div class="img" style="background-image:
+            linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.60)),
+            url('assets/g2.jpg');">
+          </div>
+          <div class="body">
+            <h3>Lezzet Standardı</h3>
+            <p>Günlük hazırlık ve düzenli süreç ile aynı kalite hissini korumayı hedefleriz.</p>
+            <div class="pill">✔ Paket servis / Gel-al</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hizmetler">
+      <div class="sectionTitle">
+        <div>
+          <h2>Hizmetler</h2>
+          <p>Net süreç, hızlı iletişim, stabil hizmet.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="feature col4">
+          <div class="iconBox iconGold">☎</div>
+          <h3>Telefon ile Hızlı Sipariş</h3>
+          <p>Yoğun saatlerde bile net iletişim; hızlı sipariş akışı.</p>
+        </div>
+
+        <div class="feature blue col4">
+          <div class="iconBox iconBlue">⚡</div>
+          <h3>Hızlı Servis</h3>
+          <p>Düzenli hazırlık ve standardize süreç ile hızlı teslim hedefi.</p>
+        </div>
+
+        <div class="feature green col4">
+          <div class="iconBox iconGreen">✓</div>
+          <h3>Hijyen Standardı</h3>
+          <p>Hazırlık ve servis alanlarında kontrollü, düzenli çalışma prensibi.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="urunler">
+      <div class="sectionTitle">
+        <div>
+          <h2>Ürünler</h2>
+          <p>Basit ama güçlü: 3 ana kategoriyle net seçim.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="product col4">
+          <div class="img" style="background-image:
+            linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.60)),
+            url('assets/u1.jpg');"></div>
+          <div class="body">
+            <h3>Ekmek Arası</h3>
+            <p>Klasik döner keyfi; pratik ve doyurucu seçenek.</p>
+            <div class="pill">Popüler seçim</div>
+          </div>
+        </div>
+
+        <div class="product col4">
+          <div class="img" style="background-image:
+            linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.60)),
+            url('assets/u2.jpg');"></div>
+          <div class="body">
+            <h3>Dürüm</h3>
+            <p>Lavaş içinde dengeli lezzet; hızlı tüketim için ideal.</p>
+            <div class="pill">Gel-al uygun</div>
+          </div>
+        </div>
+
+        <div class="product col4">
+          <div class="img" style="background-image:
+            linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.60)),
+            url('assets/u3.jpg');"></div>
+          <div class="body">
+            <h3>Porsiyon</h3>
+            <p>Masa keyfi ve doyuruculuk için porsiyon seçenekleri.</p>
+            <div class="pill">Doyurucu</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeri">
+      <div class="sectionTitle">
+        <div>
+          <h2>Galeri</h2>
+          <p>Senin gönderdiğin görseller siteye yerleştirildi. Tıklayınca büyür.</p>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <div class="imgCard" data-full="assets/g1.jpg">
+          <div class="ph" style="background-image:url('assets/g1.jpg');"></div>
+        </div>
+        <div class="imgCard" data-full="assets/g2.jpg">
+          <div class="ph" style="background-image:url('assets/g2.jpg');"></div>
+        </div>
+        <div class="imgCard" data-full="assets/g3.jpg">
+          <div class="ph" style="background-image:url('assets/g3.jpg');"></div>
+        </div>
+        <div class="imgCard" data-full="assets/g4.jpg">
+          <div class="ph" style="background-image:url('assets/g4.jpg');"></div>
+        </div>
+        <div class="imgCard" data-full="assets/g5.jpg">
+          <div class="ph" style="background-image:url('assets/g5.jpg');"></div>
+        </div>
+        <div class="imgCard" data-full="assets/g6.jpg">
+          <div class="ph" style="background-image:url('assets/g6.jpg');"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sss">
+      <div class="sectionTitle">
+        <div>
+          <h2>Sık Sorulan Sorular</h2>
+          <p>Basit ama güven veren bilgiler.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="faqItem col6">
+          <button class="faqBtn" type="button">
+            <div>Gel-al var mı?</div><span>Göster</span>
+          </button>
+          <div class="faqBody">Evet. Telefon veya WhatsApp ile sipariş verip gel-al tercih edebilirsiniz.</div>
+        </div>
+
+        <div class="faqItem col6">
+          <button class="faqBtn" type="button">
+            <div>Paket servis yapılıyor mu?</div><span>Göster</span>
+          </button>
+          <div class="faqBody">Evet. Bölgenize göre teslimat detaylarını telefonla netleştirebilirsiniz.</div>
+        </div>
+
+        <div class="faqItem col6">
+          <button class="faqBtn" type="button">
+            <div>Çalışma saatleri nedir?</div><span>Göster</span>
+          </button>
+          <div class="faqBody">Çalışma saatlerini sabitlemek isterseniz buraya net şekilde ekleyebiliriz.</div>
+        </div>
+
+        <div class="faqItem col6">
+          <button class="faqBtn" type="button">
+            <div>Konum nerede?</div><span>Göster</span>
+          </button>
+          <div class="faqBody">Piri Mehmet Paşa Mah., İnönü Cad. No:19/A, Silivri / İstanbul.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="iletisim">
+      <div class="sectionTitle">
+        <div>
+          <h2>İletişim & Konum</h2>
+          <p>Telefon, WhatsApp ve harita.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="cardSoft pad col6">
+          <h3 style="margin:0 0 8px;font-size:14px">Sipariş & Bilgi</h3>
+          <p style="margin:0;color:rgba(167,179,209,.92);line-height:1.75;font-size:13px">
+            Sipariş ve bilgi için arayabilir veya WhatsApp’tan yazabilirsiniz.
+          </p>
+
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn primary" href="tel:+905016605934">0501 660 59 34</a>
+            <a class="btn" href="tel:+905016805934">0501 680 59 34</a>
+            <a class="btn whatsapp" href="https://wa.me/905016605934" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+
+          <div style="margin-top:16px">
+            <h3 style="margin:0 0 8px;font-size:14px">Adres</h3>
+            <p style="margin:0;color:rgba(167,179,209,.92);line-height:1.75;font-size:13px">
+              Piri Mehmet Paşa Mah., İnönü Cad. No:19/A<br/>Silivri / İstanbul • 34570
+            </p>
+
+            <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn" target="_blank" rel="noopener"
+                 href="https://www.google.com/maps/search/?api=1&query=Piri%20Mehmet%20Pa%C5%9Fa%20Mahallesi%20%C4%B0n%C3%B6n%C3%BC%20Caddesi%20No%3A19%2FA%20Silivri%20%C4%B0stanbul">
+                Haritada Aç
+              </a>
+              <a class="btn" href="#anasayfa">Yukarı</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col6 mapWrap">
+          <div class="map">
+            <iframe
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Piri%20Mehmet%20Pa%C5%9Fa%20Mahallesi%20%C4%B0n%C3%B6n%C3%BC%20Caddesi%20No%3A19%2FA%20Silivri%20%C4%B0stanbul&output=embed">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="foot">
+        <div>© <span id="yil"></span> Etibolca Döner • Silivri</div>
+        <div>İstersen logonu da ekleyip (SVG/PNG) marka hissini daha da güçlendiririm.</div>
+      </div>
+    </footer>
+  </main>
+
+  <a class="floatWA" href="https://wa.me/905016605934" target="_blank" rel="noopener" aria-label="WhatsApp ile iletişim">
+    <span class="waDot"></span> WhatsApp
+  </a>
+
+  <div class="lb" id="lb" aria-label="Görsel büyütme">
+    <img id="lbImg" alt="Galeri görseli" />
+  </div>
+
+  <script>
+    document.getElementById("yil").textContent = new Date().getFullYear();
+
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener("click",(e)=>{
+        const id = a.getAttribute("href");
+        const el = document.querySelector(id);
+        if(!el) return;
+        e.preventDefault();
+        el.scrollIntoView({behavior:"smooth", block:"start"});
+      });
+    });
+
+    const lb = document.getElementById("lb");
+    const lbImg = document.getElementById("lbImg");
+    document.querySelectorAll(".imgCard").forEach(card=>{
+      card.addEventListener("click", ()=>{
+        lbImg.src = card.getAttribute("data-full");
+        lb.classList.add("open");
+      });
+    });
+    lb.addEventListener("click", ()=>{
+      lb.classList.remove("open");
+      lbImg.src = "";
+    });
+
+    document.querySelectorAll(".faqItem").forEach(item=>{
+      const btn = item.querySelector(".faqBtn");
+      const tag = btn.querySelector("span");
+      btn.addEventListener("click", ()=>{
+        const open = item.classList.toggle("open");
+        tag.textContent = open ? "Gizle" : "Göster";
+      });
+    });
+  </script>
+</body>
+</html>
